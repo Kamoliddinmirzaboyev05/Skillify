@@ -24,30 +24,52 @@ export default function Navbar({ onMenuClick, isCollapsed }: NavbarProps) {
   }
 
   return (
-    <nav className={cn(
-      "bg-card/95 backdrop-blur-md border-b border-border fixed top-0 z-40 h-16 shadow-sm transition-all duration-300",
-      "left-0 right-0 lg:left-72",
-      isCollapsed && "lg:left-20"
-    )}>
-      <div className="flex items-center justify-between h-full px-6">
-        <div className="flex items-center gap-4 flex-1">
-          <button
-            onClick={onMenuClick}
-            className="p-2 hover:bg-accent rounded-lg lg:hidden transition-all active:scale-95"
-          >
-            <Menu className="w-6 h-6" />
-          </button>
+    <nav className="bg-card/95 backdrop-blur-md border-b border-border fixed top-0 left-0 right-0 z-50 h-16 shadow-sm">
+      <div className="flex items-center h-full">
+        {/* Sidebar Logo Area */}
+        <div className={cn(
+          "flex items-center justify-between border-r border-border h-full px-4 transition-all duration-300",
+          isCollapsed ? "w-20" : "w-72"
+        )}>
+          {!isCollapsed && (
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                <span className="text-primary-foreground font-bold text-sm">S</span>
+              </div>
+              <div>
+                <h2 className="text-base font-bold leading-none">Skillify</h2>
+                <p className="text-xs text-muted-foreground leading-none mt-0.5">Expert Portal</p>
+              </div>
+            </div>
+          )}
           
-          {/* Search */}
-          <div className="relative flex-1 max-w-2xl">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <input
-              type="text"
-              placeholder="Kurslar, talabalar, tranzaksiyalarni qidirish..."
-              className="w-full pl-10 pr-4 py-2 text-sm bg-background border border-input rounded-lg focus:outline-none focus:ring-2 focus:ring-ring transition-all"
-            />
-          </div>
+          {isCollapsed && (
+            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center mx-auto">
+              <span className="text-primary-foreground font-bold text-sm">S</span>
+            </div>
+          )}
         </div>
+
+        {/* Main Navbar Content */}
+        <div className="flex items-center justify-between flex-1 h-full px-6">
+          <div className="flex items-center gap-4 flex-1">
+            <button
+              onClick={onMenuClick}
+              className="p-2 hover:bg-accent rounded-lg lg:hidden transition-all active:scale-95"
+            >
+              <Menu className="w-6 h-6" />
+            </button>
+            
+            {/* Search */}
+            <div className="relative flex-1 max-w-2xl">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <input
+                type="text"
+                placeholder="Kurslar, talabalar, tranzaksiyalarni qidirish..."
+                className="w-full pl-10 pr-4 py-2 text-sm bg-background border border-input rounded-lg focus:outline-none focus:ring-2 focus:ring-ring transition-all"
+              />
+            </div>
+          </div>
 
         <div className="flex items-center gap-2">
           {/* Theme Toggle */}
@@ -132,6 +154,7 @@ export default function Navbar({ onMenuClick, isCollapsed }: NavbarProps) {
               <ChevronDown className="w-4 h-4 hidden md:block" />
             </button>
           </div>
+        </div>
         </div>
       </div>
     </nav>

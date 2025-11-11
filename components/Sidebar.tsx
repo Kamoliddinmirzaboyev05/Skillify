@@ -48,7 +48,7 @@ export default function Sidebar({ isOpen, onClose, isCollapsed, onToggleCollapse
       {/* Sidebar */}
       <aside
         className={cn(
-          "fixed top-0 left-0 h-screen bg-card border-r border-border z-50",
+          "fixed top-16 left-0 h-[calc(100vh-4rem)] bg-card border-r border-border z-40",
           "transition-all duration-300 ease-in-out",
           "flex flex-col",
           isOpen ? "translate-x-0" : "-translate-x-full",
@@ -57,39 +57,28 @@ export default function Sidebar({ isOpen, onClose, isCollapsed, onToggleCollapse
           "w-72"
         )}
       >
-        {/* Header */}
-        <div className={cn(
-          "flex items-center border-b border-border h-16 px-4",
-          isCollapsed ? "justify-center" : "justify-between"
-        )}>
-          {!isCollapsed && (
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-sm">S</span>
-              </div>
-              <div>
-                <h2 className="text-base font-bold leading-none">Skillify</h2>
-                <p className="text-xs text-muted-foreground leading-none mt-0.5">Expert Portal</p>
-              </div>
-            </div>
-          )}
-          
-          {isCollapsed && (
+        {/* Mobile Header */}
+        <div className="flex items-center justify-between border-b border-border h-14 px-4 lg:hidden">
+          <div className="flex items-center gap-2">
             <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
               <span className="text-primary-foreground font-bold text-sm">S</span>
             </div>
-          )}
+            <div>
+              <h2 className="text-base font-bold leading-none">Skillify</h2>
+              <p className="text-xs text-muted-foreground leading-none mt-0.5">Expert Portal</p>
+            </div>
+          </div>
 
           <button
             onClick={onClose}
-            className="p-2 hover:bg-accent rounded-lg lg:hidden"
+            className="p-2 hover:bg-accent rounded-lg"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Menu items */}
-        <nav className="flex-1 overflow-y-auto px-3 py-6 scrollbar-hide">
+        <nav className="flex-1 overflow-y-auto px-3 py-4 lg:py-6 scrollbar-hide">
           <ul className="space-y-2">
             {menuItems.map((item) => {
               const Icon = item.icon;
